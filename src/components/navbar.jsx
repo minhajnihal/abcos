@@ -23,52 +23,6 @@ import { FALLBACK_BAG_IMAGE, handleImageError } from "../utils/imageFallback";
 import { initialDb } from "../data/productsData";
 
 const CATEGORY_DROPDOWNS = {
-  men: {
-    allLink: "/category/men",
-    allLabel: "All Men's Products",
-    items: [
-      {
-        label: "Leather Belts",
-        to: "/products?category=Men&search=Belt"
-      },
-      {
-        label: "Formal Wallets",
-        to: "/products?category=Men&search=Wallet"
-      },
-      {
-        label: "Casual Wallets",
-        to: "/products?category=Men&search=Wallet"
-      },
-      {
-        label: "Card Holders",
-        to: "/products?category=Men&search=Card Holder"
-      },
-      {
-        label: "Accessories",
-        to: "/products?category=Men&search=Accessories"
-      }
-    ]
-  },
-
-  women: {
-    allLink: "/category/women",
-    allLabel: "All Women's Products",
-    items: [
-      {
-        label: "Women's Belts",
-        to: "/products?category=Women&search=Belt"
-      },
-      {
-        label: "Women's Wallets",
-        to: "/products?category=Women&search=Wallet"
-      },
-      {
-        label: "Fashion Accessories",
-        to: "/products?category=Women&search=Accessories"
-      }
-    ]
-  },
-
   travel: {
     allLink: "/category/unisex",
     allLabel: "All Accessories",
@@ -267,7 +221,7 @@ function Navbar() {
               Shop
             </NavLink>
 
-            {["men", "women", "travel"].map((key) => {
+            {["travel"].map((key) => {
               const group = CATEGORY_DROPDOWNS[key];
               const isOpen = openDropdown === key;
 
@@ -641,7 +595,7 @@ function Navbar() {
 
               {/* MOBILE CATEGORY DROPDOWNS */}
 
-              {["men", "women", "travel"].map((key) => {
+              {["travel"].map((key) => {
                 const group = CATEGORY_DROPDOWNS[key];
                 const isOpen = mobileCatOpen === key;
 
