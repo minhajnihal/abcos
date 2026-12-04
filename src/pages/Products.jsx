@@ -3,7 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import { FiFilter, FiSearch, FiX, FiSliders } from "react-icons/fi";
 import ProductCard from "../components/ProductCard";
 import Pagination from "../components/pagination";
-import Loader from "../components/Loader";
+import Loader from "../components/loader";
 import QuickViewModal from "../components/QuickViewModal";
 import { getProducts } from "../services/productService";
 
