@@ -177,12 +177,6 @@ function Navbar() {
   return (
     <header className="sticky top-0 z-50 select-none text-white">
 
-      {/* TOP PROMO BAR */}
-
-      <div className="bg-[#0A0908] text-[#C8A97E] text-[11px] tracking-wide py-1.5 px-4 text-center font-medium border-b border-[#242019]">
-        Free shipping on orders above ₹999 • Use code WELCOME10 for 10% off
-      </div>
-
       {/* MAIN NAVIGATION BAR */}
 
       <nav className="relative bg-[#0E0D0C]/95 backdrop-blur-xl border-b border-[#29241B] nav-menu-container">
@@ -193,6 +187,13 @@ function Navbar() {
 
           <Link
             to="/"
+            onClick={() => {
+              setMenuOpen(false);
+              setOpenDropdown(null);
+              setUserDropdown(false);
+              setSearchFocused(false);
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
             className="shrink-0 flex items-center group"
             aria-label="ABCOS Home"
           >
@@ -545,7 +546,7 @@ function Navbar() {
       {/* MOBILE NAVIGATION DRAWER */}
 
       {menuOpen && (
-        <div className="lg:hidden fixed inset-x-0 top-[99px] bottom-0 bg-[#0E0D0C]/98 backdrop-blur-xl border-t border-[#29241B] p-5 overflow-y-auto z-50">
+        <div className="lg:hidden fixed inset-x-0 top-[71px] bottom-0 bg-[#0E0D0C]/98 backdrop-blur-xl border-t border-[#29241B] p-5 overflow-y-auto z-50">
 
           <div className="space-y-4">
 

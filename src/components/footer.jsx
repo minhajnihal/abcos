@@ -18,7 +18,11 @@ function Footer() {
     <footer className="bg-[#141414] text-white border-t border-[#262626]">
       <div className="container py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
         <div>
-          <Link to="/" className="inline-flex items-center gap-2.5 group">
+          <Link
+            to="/"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            className="inline-flex items-center gap-2.5 group"
+          >
             <span className="w-8 h-8 rounded-xs border border-[#C8A97E]/70 bg-[#1C1813] flex items-center justify-center font-brand text-sm font-bold text-[#C8A97E]">
               A
             </span>

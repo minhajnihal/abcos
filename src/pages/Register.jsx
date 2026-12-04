@@ -21,9 +21,12 @@ function Register() {
     <div className="bg-[#FAF8F5] min-h-[calc(100vh-140px)] flex items-center justify-center py-14 px-4">
       <div className="w-full max-w-md bg-white p-8 sm:p-10 rounded-xs border border-[#E7DED2] shadow-sm">
         <div className="mb-7 text-center">
-          <span className="font-brand text-lg font-bold tracking-[0.28em] text-[#171717] block mb-2">
+          <Link
+            to="/"
+            className="font-brand text-lg font-bold tracking-[0.28em] text-[#171717] hover:text-[#9A7B4F] transition-colors inline-block mb-2"
+          >
             ABCOS
-          </span>
+          </Link>
           <h1 className="text-2xl font-extrabold text-[#171717]">Create Account</h1>
           <p className="text-xs text-[#77716A] mt-1.5">
             Join ABCOS to track orders and save your favorite bags
