@@ -68,7 +68,7 @@ function Home() {
   return (
     <div className="bg-[#FAF8F5]">
       {/* 1. HERO SECTION */}
-      <section className="bg-[#0E0D0C] text-white border-b border-[#242019] min-h-[calc(100vh-71px)] flex items-center">
+      <section className="bg-[#0E0D0C] text-white border-b border-[#242019] min-h-[calc(100vh-77px)] flex items-center">
         <div className="container py-16 lg:py-24 grid lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7">
             <p className="text-[#C8A97E] text-xs font-semibold uppercase tracking-[2.5px] mb-4">

@@ -182,7 +182,7 @@ function Navbar() {
 
       <nav className="relative bg-[#0E0D0C]/95 backdrop-blur-xl border-b border-[#29241B] nav-menu-container">
 
-        <div className="container h-[70px] flex items-center justify-between gap-3 lg:gap-5">
+        <div className="container h-[76px] flex items-center justify-between gap-3 lg:gap-5">
 
           {/* ABCOS BRAND NAME */}
 
@@ -198,7 +198,7 @@ function Navbar() {
             className="shrink-0 flex items-center group"
             aria-label="abcos Home"
           >
-            <BrandLogo variant="dark" size="sm" />
+            <BrandLogo variant="dark" size="md" />
           </Link>
 
           {/* DESKTOP NAVIGATION LINKS */}
@@ -537,7 +537,7 @@ function Navbar() {
       {/* MOBILE NAVIGATION DRAWER */}
 
       {menuOpen && (
-        <div className="lg:hidden fixed inset-x-0 top-[71px] bottom-0 bg-[#0E0D0C]/98 backdrop-blur-xl border-t border-[#29241B] p-5 overflow-y-auto z-50">
+        <div className="lg:hidden fixed inset-x-0 top-[77px] bottom-0 bg-[#0E0D0C]/98 backdrop-blur-xl border-t border-[#29241B] p-5 overflow-y-auto z-50">
 
           <div className="space-y-4">
 

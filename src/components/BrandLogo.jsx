@@ -3,25 +3,19 @@ function BrandLogo({ variant = "dark", size = "sm", className = "" }) {
 
   const sizeConfig = {
     sm: {
-      icon: "w-10 h-10",
-      wordmark: "text-[26px]",
-      reg: "text-[9px] -top-0.5 -right-2.5",
-      tagline: "text-[7px] tracking-[0.17em] mt-0.5",
+      icon: "w-9 h-9",
+      wordmark: "text-xl sm:text-2xl",
       gap: "gap-2.5"
     },
     md: {
-      icon: "w-12 h-12",
-      wordmark: "text-[32px]",
-      reg: "text-[10px] top-0 -right-3",
-      tagline: "text-[8px] tracking-[0.2em] mt-1",
-      gap: "gap-3"
+      icon: "w-10 h-10 sm:w-11 sm:h-11",
+      wordmark: "text-2xl sm:text-[28px]",
+      gap: "gap-2.5 sm:gap-3"
     },
     lg: {
-      icon: "w-14 h-14",
-      wordmark: "text-[38px]",
-      reg: "text-[11px] top-0.5 -right-3.5",
-      tagline: "text-[9px] tracking-[0.22em] mt-1",
-      gap: "gap-3.5"
+      icon: "w-12 h-12 sm:w-14 sm:h-14",
+      wordmark: "text-3xl sm:text-[34px]",
+      gap: "gap-3"
     }
   }[size];
 
@@ -52,33 +46,16 @@ function BrandLogo({ variant = "dark", size = "sm", className = "" }) {
         />
       </svg>
 
-      {/* Wordmark + tagline */}
-      <div className="flex flex-col leading-none">
-        <div className="relative inline-flex items-baseline w-fit">
-          <span
-            className={`font-bold lowercase tracking-[-0.02em] leading-[0.88] ${sizeConfig.wordmark} ${
-              isDarkBg
-                ? "text-white group-hover:text-gray-100"
-                : "text-[#1A1A1A] group-hover:text-[#000000]"
-            } transition-colors`}
-          >
-            abcos
-          </span>
-          <span
-            className={`absolute font-semibold ${sizeConfig.reg} ${
-              isDarkBg ? "text-white/90" : "text-[#1A1A1A]/80"
-            }`}
-          >
-            ®
-          </span>
-        </div>
-
-        <span
-          className={`uppercase font-semibold whitespace-nowrap text-[#EC2227] ${sizeConfig.tagline}`}
-        >
-          We Designed Your Desire
-        </span>
-      </div>
+      {/* Wordmark */}
+      <span
+        className={`font-bold lowercase tracking-tight leading-none ${sizeConfig.wordmark} ${
+          isDarkBg
+            ? "text-white group-hover:text-gray-100"
+            : "text-[#1A1A1A] group-hover:text-[#000000]"
+        } transition-colors`}
+      >
+        abcos
+      </span>
     </div>
   );
 }
