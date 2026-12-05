@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { FiMail, FiShield, FiTruck, FiRefreshCw } from "react-icons/fi";
+import BrandLogo from "./BrandLogo";
 
 function Footer() {
   const [email, setEmail] = useState("");
@@ -21,19 +22,10 @@ function Footer() {
           <Link
             to="/"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="inline-flex items-center gap-2.5 group"
+            className="inline-flex items-center group"
+            aria-label="abcos Home"
           >
-            <span className="w-8 h-8 rounded-xs border border-[#C8A97E]/70 bg-[#1C1813] flex items-center justify-center font-brand text-sm font-bold text-[#C8A97E]">
-              A
-            </span>
-            <div className="flex flex-col leading-none">
-              <span className="font-brand text-2xl font-bold tracking-[0.26em] text-white">
-                ABCOS
-              </span>
-              <span className="text-[8px] tracking-[0.32em] uppercase text-[#A8875F] mt-1 font-medium">
-                Leather &amp; Carry
-              </span>
-            </div>
+            <BrandLogo variant="dark" size="md" />
           </Link>
           <p className="text-gray-400 mt-4 text-xs leading-relaxed">
             Quality leather briefcases, structured handbags, and durable travel duffels crafted for everyday use.

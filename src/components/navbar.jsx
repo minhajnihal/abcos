@@ -21,6 +21,7 @@ import { useAuth } from "../hooks/useAuth";
 import { formatPrice } from "../utils/formatPrice";
 import { FALLBACK_BAG_IMAGE, handleImageError } from "../utils/imageFallback";
 import { initialDb } from "../data/productsData";
+import BrandLogo from "./BrandLogo";
 
 const CATEGORY_DROPDOWNS = {
   travel: {
@@ -195,19 +196,9 @@ function Navbar() {
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
             className="shrink-0 flex items-center group"
-            aria-label="ABCOS Home"
+            aria-label="abcos Home"
           >
-            <div className="flex flex-col leading-tight">
-
-              <span className="font-brand text-xl sm:text-2xl font-bold tracking-[0.18em] lowercase text-white group-hover:text-[#E8D3B4] transition-colors">
-                abcos
-              </span>
-
-              <span className="text-[8px] sm:text-[9px] tracking-[0.12em] uppercase text-[#C8A97E] mt-1 font-medium whitespace-nowrap">
-                Marketing Belts &amp; Wallets
-              </span>
-
-            </div>
+            <BrandLogo variant="dark" size="sm" />
           </Link>
 
           {/* DESKTOP NAVIGATION LINKS */}

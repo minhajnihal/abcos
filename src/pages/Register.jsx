@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { FiUser, FiMail, FiPhone, FiLock, FiArrowRight } from "react-icons/fi";
 import { useAuth } from "../hooks/useAuth";
+import BrandLogo from "../components/BrandLogo";
 
 function Register() {
   const [name, setName] = useState("");
@@ -23,9 +24,10 @@ function Register() {
         <div className="mb-7 text-center">
           <Link
             to="/"
-            className="font-brand text-lg font-bold tracking-[0.28em] text-[#171717] hover:text-[#9A7B4F] transition-colors inline-block mb-2"
+            className="inline-flex items-center group mb-4"
+            aria-label="abcos Home"
           >
-            ABCOS
+            <BrandLogo variant="light" size="sm" />
           </Link>
           <h1 className="text-2xl font-extrabold text-[#171717]">Create Account</h1>
           <p className="text-xs text-[#77716A] mt-1.5">
