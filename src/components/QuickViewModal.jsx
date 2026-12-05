@@ -11,6 +11,7 @@ import {
 } from "react-icons/fi";
 import { useCart } from "../hooks/useCart";
 import { useWishlist } from "../hooks/useWishlist";
+import { useReviews } from "../hooks/useReviews";
 import { formatPrice } from "../utils/formatPrice";
 import { FALLBACK_BAG_IMAGE, handleImageError } from "../utils/imageFallback";
 
@@ -22,6 +23,7 @@ function QuickViewModal({ product, onClose }) {
   const [quantity, setQuantity] = useState(1);
   const { addToCart, isInCart } = useCart();
   const { isInWishlist, toggleWishlist } = useWishlist();
+  const { getRatingStats } = useReviews();
 
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -32,6 +34,8 @@ function QuickViewModal({ product, onClose }) {
   }, [onClose]);
 
   if (!product) return null;
+
+  const { averageRating, totalReviews } = getRatingStats(product);
 
   const inWishlist = isInWishlist(product.id);
   const inCart = isInCart(product.id, selectedColor);
@@ -120,9 +124,9 @@ function QuickViewModal({ product, onClose }) {
               <div className="flex items-center gap-2 mt-2 text-xs">
                 <div className="flex items-center text-[#C8A97E]">
                   <FiStar size={13} className="fill-[#C8A97E]" />
-                  <span className="ml-1 font-bold text-white">{product.rating}</span>
+                  <span className="ml-1 font-bold text-white">{averageRating}</span>
                 </div>
-                <span className="text-gray-400">({product.reviewsCount} reviews)</span>
+                <span className="text-gray-400">({totalReviews} reviews)</span>
                 <span className="text-[#26734D] font-medium flex items-center gap-1 ml-2">
                   <FiCheck size={12} /> In Atelier
                 </span>

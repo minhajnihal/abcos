@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import {
   FiHeart,
@@ -12,10 +12,13 @@ import {
 import { getProductById, getProducts } from "../services/productService";
 import { useCart } from "../hooks/useCart";
 import { useWishlist } from "../hooks/useWishlist";
+import { useAuth } from "../hooks/useAuth";
+import { useReviews } from "../hooks/useReviews";
 import { formatPrice } from "../utils/formatPrice";
 import { FALLBACK_BAG_IMAGE, handleImageError } from "../utils/imageFallback";
 import ProductCard from "../components/ProductCard";
 import Loader from "../components/loader";
+import ReviewForm from "../components/ReviewForm";
 
 function ProductDetails() {
   const { id } = useParams();
@@ -31,6 +34,14 @@ function ProductDetails() {
 
   const { addToCart, isInCart } = useCart();
   const { isInWishlist, toggleWishlist } = useWishlist();
+  const { user, orders } = useAuth();
+  const {
+    getProductReviews,
+    getUserReviewForProduct,
+    submitReview,
+    getRatingStats
+  } = useReviews();
+  const tabsRef = useRef(null);
 
   useEffect(() => {
     let mounted = true;
@@ -84,6 +95,16 @@ function ProductDetails() {
 
   const inWishlist = isInWishlist(product.id);
   const inCart = isInCart(product.id, selectedColor);
+  const { averageRating, totalReviews } = getRatingStats(product);
+  const customerReviews = getProductReviews(product.id);
+  const purchasedOrder = orders.find((o) =>
+    o.items?.some((item) => Number(item.productId) === Number(product.id))
+  );
+  const hasPurchased = !!purchasedOrder;
+  const userReview = purchasedOrder
+    ? getUserReviewForProduct(product.id, purchasedOrder.id) ||
+      getUserReviewForProduct(product.id)
+    : null;
   const images = product.images && product.images.length > 0
     ? product.images
     : [FALLBACK_BAG_IMAGE];
@@ -180,29 +201,48 @@ function ProductDetails() {
             </h1>
 
             {/* Rating & Reviews */}
-            <div className="flex items-center gap-3 mt-3">
+            <div className="flex flex-wrap items-center gap-3 mt-3">
               <div className="flex items-center text-[#C8A97E] text-sm">
                 {[...Array(5)].map((_, i) => (
                   <FiStar
                     key={i}
                     size={14}
                     className={
-                      i < Math.floor(product.rating)
+                      i < Math.floor(averageRating)
                         ? "fill-[#C8A97E]"
                         : "text-[#E7DED2]"
                     }
                   />
                 ))}
                 <span className="ml-2 font-bold text-[#171717] text-xs">
-                  {product.rating}
+                  {averageRating}
                 </span>
               </div>
-              <span className="text-xs text-[#77716A]">
-                ({product.reviewsCount} verified reviews)
-              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveTab("reviews");
+                  tabsRef.current?.scrollIntoView({ behavior: "smooth" });
+                }}
+                className="text-xs text-[#77716A] hover:text-[#171717] hover:underline"
+              >
+                ({totalReviews} verified reviews)
+              </button>
               <span className="text-xs text-[#26734D] font-semibold flex items-center gap-1">
                 <FiCheck size={13} /> In Stock
               </span>
+              {hasPurchased && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveTab("reviews");
+                    tabsRef.current?.scrollIntoView({ behavior: "smooth" });
+                  }}
+                  className="text-xs font-bold text-[#A8875F] hover:underline"
+                >
+                  {userReview ? "Edit your review" : "Rate this product"}
+                </button>
+              )}
             </div>
 
             {/* Price */}
@@ -333,7 +373,10 @@ function ProductDetails() {
         </div>
 
         {/* DETAILS ACCORDION / TABS */}
-        <div className="mt-12 bg-white rounded-xs border border-[#E7DED2] p-8 shadow-xs">
+        <div
+          ref={tabsRef}
+          className="mt-12 bg-white rounded-xs border border-[#E7DED2] p-8 shadow-xs"
+        >
           <div className="flex items-center gap-6 border-b border-[#E7DED2] pb-3 text-xs font-bold uppercase tracking-wider">
             <button
               onClick={() => setActiveTab("specs")}
@@ -363,7 +406,7 @@ function ProductDetails() {
                   : "text-[#77716A] hover:text-[#171717]"
               }`}
             >
-              Client Reviews ({product.reviewsCount})
+              Client Reviews ({totalReviews})
             </button>
           </div>
 
@@ -408,20 +451,97 @@ function ProductDetails() {
             )}
 
             {activeTab === "reviews" && (
-              <div className="space-y-4 max-w-2xl text-xs">
-                <div className="p-4 bg-[#FAF8F5] rounded-xs border border-[#E7DED2]">
-                  <div className="flex items-center justify-between">
-                    <span className="font-bold text-[#171717]">Rhea M.</span>
-                    <span className="text-gray-400">Verified Buyer</span>
+              <div className="space-y-6 max-w-2xl text-xs">
+                {hasPurchased ? (
+                  <ReviewForm
+                    key={`${product.id}-${userReview?.id || "new"}`}
+                    productName={product.name}
+                    initialReview={userReview}
+                    onSubmit={({ rating, title, comment }) =>
+                      submitReview({
+                        productId: product.id,
+                        orderId: purchasedOrder?.id || null,
+                        authorName:
+                          purchasedOrder?.shippingAddress?.fullName ||
+                          user?.name ||
+                          "Verified Customer",
+                        authorEmail:
+                          purchasedOrder?.shippingAddress?.email ||
+                          user?.email ||
+                          "",
+                        rating,
+                        title,
+                        comment
+                      })
+                    }
+                  />
+                ) : (
+                  <div className="p-4 bg-[#FAF8F5] rounded-xs border border-[#E7DED2] flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <p className="font-bold text-[#171717]">
+                        Purchased this product?
+                      </p>
+                      <p className="text-[#77716A] mt-0.5">
+                        Only verified buyers can submit a rating and review. Complete a purchase to share your feedback.
+                      </p>
+                    </div>
                   </div>
-                  <div className="flex text-[#C8A97E] my-1">
-                    {[...Array(5)].map((_, i) => (
-                      <FiStar key={i} size={12} className="fill-[#C8A97E]" />
-                    ))}
+                )}
+
+                <div className="space-y-4">
+                  {customerReviews.map((rev) => (
+                    <div
+                      key={rev.id}
+                      className="p-4 bg-[#FAF8F5] rounded-xs border border-[#E7DED2]"
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="font-bold text-[#171717]">
+                          {rev.authorName}
+                        </span>
+                        <span className="text-[#26734D] font-semibold">
+                          Verified Buyer • {rev.updatedAt || rev.createdAt}
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-2 my-1.5">
+                        <div className="flex text-[#C8A97E]">
+                          {[...Array(5)].map((_, i) => (
+                            <FiStar
+                              key={i}
+                              size={12}
+                              className={
+                                i < rev.rating ? "fill-[#C8A97E]" : "text-[#D4C8B8]"
+                              }
+                            />
+                          ))}
+                        </div>
+                        {rev.title && (
+                          <span className="font-bold text-[#171717]">
+                            {rev.title}
+                          </span>
+                        )}
+                      </div>
+                      {rev.comment && (
+                        <p className="text-[#77716A] mt-1">
+                          &ldquo;{rev.comment}&rdquo;
+                        </p>
+                      )}
+                    </div>
+                  ))}
+
+                  <div className="p-4 bg-[#FAF8F5] rounded-xs border border-[#E7DED2]">
+                    <div className="flex items-center justify-between">
+                      <span className="font-bold text-[#171717]">Rhea M.</span>
+                      <span className="text-gray-400">Verified Buyer</span>
+                    </div>
+                    <div className="flex text-[#C8A97E] my-1">
+                      {[...Array(5)].map((_, i) => (
+                        <FiStar key={i} size={12} className="fill-[#C8A97E]" />
+                      ))}
+                    </div>
+                    <p className="text-[#77716A] mt-1">
+                      &ldquo;Astonishing build quality. Smells like an old-world Tuscan leather shop. Exceeded all expectations.&rdquo;
+                    </p>
                   </div>
-                  <p className="text-[#77716A] mt-1">
-                    "Astonishing build quality. Smells like an old-world Tuscan leather shop. Exceeded all expectations."
-                  </p>
                 </div>
               </div>
             )}

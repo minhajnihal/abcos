@@ -78,9 +78,9 @@ function Checkout() {
       total: grandTotal
     };
 
-    addOrder(orderPayload);
+    const newOrder = addOrder(orderPayload);
     clearCart();
-    navigate("/orders");
+    navigate("/orders", { state: { justOrderedId: newOrder.id } });
   };
 
   return (

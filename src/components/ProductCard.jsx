@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { FiHeart, FiShoppingBag, FiStar, FiEye, FiCheck } from "react-icons/fi";
 import { useWishlist } from "../hooks/useWishlist";
 import { useCart } from "../hooks/useCart";
+import { useReviews } from "../hooks/useReviews";
 import { formatPrice } from "../utils/formatPrice";
 import { FALLBACK_BAG_IMAGE, handleImageError } from "../utils/imageFallback";
 
@@ -33,12 +34,15 @@ const COLOR_MAP = {
 function ProductCard({ product, onQuickView }) {
   const { isInWishlist, toggleWishlist } = useWishlist();
   const { addToCart, isInCart } = useCart();
+  const { getRatingStats } = useReviews();
   const [selectedColor, setSelectedColor] = useState(
     product?.colors ? product.colors[0] : "Standard"
   );
   const [isHovered, setIsHovered] = useState(false);
 
   if (!product) return null;
+
+  const { averageRating } = getRatingStats(product);
 
   const inWishlist = isInWishlist(product.id);
   const inCart = isInCart(product.id, selectedColor);
@@ -204,7 +208,7 @@ function ProductCard({ product, onQuickView }) {
 
           <div className="flex items-center text-[#C8A97E] text-xs">
             <FiStar size={11} className="fill-[#C8A97E]" />
-            <span className="ml-1 font-bold text-[#121212]">{product.rating}</span>
+            <span className="ml-1 font-bold text-[#121212]">{averageRating}</span>
           </div>
         </div>
       </div>
